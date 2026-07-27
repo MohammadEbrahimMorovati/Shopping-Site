@@ -1,16 +1,73 @@
-# React + Vite
+# 🛍️ فروشگاه سه‌بعدی — فرانت‌اند
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+فرانت‌اند کاملاً جدید برای پروژه [Shopping-Site](https://github.com/MohammadEbrahimMorovati/Shopping-Site)،
+این بار به شکل یک فضای سه‌بعدی قابل قدم‌زدن با React و Three.js.
 
-Currently, two official plugins are available:
+کاربر وارد یک فروشگاه فیزیکی سه‌بعدی می‌شه، با WASD راه می‌ره، با ماوس نگاه می‌کنه،
+روی محصولات (که روی قفسه‌ها چیده شدن) کلیک می‌کنه، به سبد خرید اضافه می‌کنه و سفارش ثبت می‌کنه —
+همه‌چیز از طریق API بک‌اند فعلی پروژه.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ ویژگی‌ها
 
-## React Compiler
+- فضای سه‌بعدی با کنترل first-person (WASD + ماوس + pointer lock) و برخورد با قفسه‌ها/دیوارها
+- سه راهروی کفش / پوشاک / اکسسوری که محصولات به‌صورت خودکار از بک‌اند روی قفسه‌ها چیده می‌شن
+- کلیک روی هر محصول → نمایش جزئیات، افزودن به سبد خرید
+- سبد خرید، ورود/ثبت‌نام (کوکی JWT همون‌طور که بک‌اند انتظار داره)، تسویه‌حساب و ثبت سفارش
+- صفحه‌ی «سفارش‌های من»
+- پنل مدیریت دوبعدی (`/admin`) برای مدیران: مدیریت محصولات (افزودن/ویرایش/حذف + آپلود عکس) و مدیریت وضعیت سفارش‌ها
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🧱 استک فنی
 
-## Expanding the ESLint configuration
+React 18 + Vite + Tailwind CSS v4 + React Three Fiber / drei / three.js + zustand + react-router + axios
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 راه‌اندازی
+
+```bash
+npm install
+cp .env.example .env   # آدرس بک‌اند رو تنظیم کن
+npm run dev
+```
+
+فایل `.env`:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+بک‌اند فعلی پروژه (`backend/`) رو طبق README خودش بالا بیار (`npm run dev` روی پورت 5000)،
+و مطمئن شو `CLIENT_URL` در `.env` بک‌اند برابر آدرس فرانت (پیش‌فرض `http://localhost:5173`) باشه
+تا CORS و کوکی‌های httpOnly درست کار کنن.
+
+برای اضافه کردن محصولات نمونه، طبق README بک‌اند، سیدر رو صدا بزن.
+
+## 🗺️ ساختار پروژه
+
+```
+src/
+  components/
+    Scene/        # همه‌چیز مربوط به دنیای سه‌بعدی (محیط، قفسه‌ها، بازیکن، محصولات)
+    UI/            # لایه‌ی رابط کاربری روی صحنه (navbar، مودال‌ها، HUD)
+  pages/           # StorePage (تجربه‌ی سه‌بعدی) و AdminPage (پنل مدیریت دوبعدی)
+  store/           # zustand: auth، cart، ui
+  hooks/           # useProducts (واکشی کاتالوگ از بک‌اند)
+  utils/           # چیدمان فروشگاه و برخورد فیزیکی
+  lib/api.js       # axios instance + کمکی‌های آدرس تصویر
+```
+
+## ⚙️ نکات فنی مهم
+
+- **چیدمان قفسه‌ها** کاملاً بر اساس `category` محصولات (`shoes` / `clothing` / `accessories`) در `utils/storeLayout.js`
+  تولید می‌شه؛ اگر محصول جدیدی از بک‌اند اضافه بشه، خودکار جاش رو روی قفسه پیدا می‌کنه.
+- محصولاتی که `imageUrl` نامعتبر یا نسبی (مثلاً باقی‌مونده‌ی داده‌ی سید قدیمی) دارن، به‌جای کرش،
+  یک پلاسهولدر رنگی می‌گیرن.
+- احراز هویت کاملاً کوکی‌محوره (`withCredentials: true`)، دقیقاً هماهنگ با بک‌اند فعلی (JWT در کوکی httpOnly).
+- سبد خرید در `localStorage` مرورگر کاربر ذخیره می‌شه (سمت کلاینت)، و در لحظه‌ی ثبت سفارش با بک‌اند sync می‌شه.
+- محاسبه‌ی هزینه‌ی ارسال/مبلغ نهایی سمت کلاینت انجام می‌شه اما بک‌اند دوباره از روی قیمت واقعی محصولات
+  اعتبارسنجی می‌کنه (طبق کد فعلی `orderRoutes.js`)، پس منطق محاسبه در `CheckoutModal.jsx` عیناً با فرمول بک‌اند هماهنگه.
+
+## 🔜 ایده‌های بعدی (اگر خواستی گسترش بدی)
+
+- مدل‌های سه‌بعدی واقعی (glTF) به‌جای عکس-روی-صفحه برای محصولات
+- مینی‌مپ یا جهت‌یاب برای فروشگاه‌های بزرگ‌تر
+- افکت صدای قدم و درِ فروشگاه
+- جستجو/فیلتر از داخل خود صحنه‌ی سه‌بعدی (یک ترمینال یا تابلوی تعاملی)

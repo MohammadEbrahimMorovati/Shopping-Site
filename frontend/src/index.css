@@ -1,28 +1,80 @@
 @import "tailwindcss";
 
-/* فونت فارسی عمومی (در صورت نصب فونت دلخواه می‌توانی این را تغییر دهی) */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@theme {
+  --font-display: "Vazirmatn", "IRANSans", system-ui, sans-serif;
+  --font-body: "Vazirmatn", "IRANSans", system-ui, sans-serif;
+
+  --color-ink: #0d0f14;
+  --color-panel: #14171f;
+  --color-panel-2: #1b1f2a;
+  --color-brass: #c9a24b;
+  --color-brass-2: #e6c877;
+  --color-ember: #d9603b;
+  --color-mist: #9aa3b2;
+  --color-paper: #f2ede3;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: local("Vazirmatn");
+  font-display: swap;
 }
 
 html,
-body {
-  width: 100%;
-  overflow-x: hidden;
-}
-
-body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "Tahoma", "IranSans", "Vazirmatn", sans-serif;
+body,
+#root {
+  height: 100%;
   margin: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  overflow: hidden;
 }
 
-img,
-video,
-canvas,
-svg {
-  max-width: 100%;
-  height: auto;
+* {
+  box-sizing: border-box;
+}
+
+canvas {
+  outline: none;
+  touch-action: none;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-brass);
+  border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.18s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) translateX(-50%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(-50%);
+  }
+}
+.animate-toast {
+  animation: toast-in 0.2s ease-out;
 }
